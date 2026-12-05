@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# RAG Lab runtime data (uploads, indexes, leaderboard)
+04_research_assistant/backend/data/

@@ -1,0 +1,4 @@
+backend/data/
+backend/pipeline/
+**/__pycache__/
+.env
