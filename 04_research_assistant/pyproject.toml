@@ -1,0 +1,47 @@
+[project]
+name = "rag-lab"
+version = "2.0.0"
+description = "Configurable RAG pipeline with stage traces, side-by-side comparison and RAGAS evaluation."
+requires-python = ">=3.11,<3.14"
+dependencies = []
+
+# Backend and frontend ship as separate containers, so each has its own group.
+# Locally, `uv sync` installs both (see default-groups below).
+[dependency-groups]
+backend = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "python-dotenv>=1.0",
+    "pydantic>=2.7",
+    "langchain-core>=1.0",
+    "langchain-community>=0.4",
+    "langchain-text-splitters>=1.0",
+    "langchain-huggingface>=1.0",
+    "langchain-groq>=1.0",
+    "langgraph>=1.0",
+    "faiss-cpu>=1.8",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=3.0",
+    "torch>=2.4",
+    "pypdf>=5.0",
+    "ragas>=0.4,<0.5",
+]
+frontend = [
+    "streamlit>=1.45",
+    "requests>=2.31",
+    "pandas>=2.0",
+]
+
+[tool.uv]
+package = false
+default-groups = ["backend", "frontend"]
+
+# On Linux (Docker) pull the CPU-only PyTorch build: ~2 GB smaller than the CUDA default.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

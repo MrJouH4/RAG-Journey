@@ -60,13 +60,17 @@ docker compose up --build
 - UI: http://localhost:8501
 - API docs (Swagger): http://localhost:8000/docs
 
-Without Docker:
+Without Docker (dependencies are managed with [uv](https://docs.astral.sh/uv/) and pinned in `uv.lock`):
 
 ```bash
-pip install -r 04_research_assistant/backend/requirements.txt -r 04_research_assistant/frontend/requirements.txt
-uvicorn main:app --app-dir 04_research_assistant/backend --port 8000
-streamlit run 04_research_assistant/frontend/app.py
+cd 04_research_assistant
+uv sync                                            # creates .venv with backend + frontend groups
+uv run uvicorn main:app --app-dir backend --port 8000
+uv run streamlit run frontend/app.py               # in a second terminal
 ```
+
+Each Docker image installs only its own dependency group (`uv sync --frozen --only-group backend|frontend`),
+and on Linux, `torch` resolves to the CPU-only wheel index.
 
 ### API
 
