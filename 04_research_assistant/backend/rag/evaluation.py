@@ -64,7 +64,10 @@ def _mean(values) -> float | None:
 
 def _ragas_scores(samples: list[dict]) -> dict:
     from ragas import EvaluationDataset, evaluate
-    from ragas.integrations.langchain import LangchainEmbeddingsWrapper, LangchainLLMWrapper
+    # Import the wrappers from ragas' own modules: ragas.integrations.langchain still
+    # imports `langchain.chains`, which no longer exists in LangChain 1.x.
+    from ragas.embeddings import LangchainEmbeddingsWrapper
+    from ragas.llms import LangchainLLMWrapper
     from ragas.metrics import AnswerRelevancy, ContextPrecision, Faithfulness, LLMContextRecall
     from ragas.run_config import RunConfig
 
